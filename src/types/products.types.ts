@@ -4,6 +4,8 @@ export interface ProductList {
     name: string;
     basePrice: number;
     imageUrl: string;
+    badge?: string;
+    oldPrice?: number;
 }
 
 export interface ColorOption {

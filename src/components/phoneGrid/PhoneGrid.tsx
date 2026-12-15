@@ -20,7 +20,10 @@ export default function PhoneGrid({ phones, resultsCount }: PhoneGridProps) {
                     ))}
                 </div>
             ) : (
-                <div className="no-results"></div>
+                <div className="no-results">
+                    <p>No tenemos ese móvil ahora mismo.</p>
+                    <p>Pregúntanos por WhatsApp y te lo conseguimos.</p>
+                </div>
             )}
         </section>
     );

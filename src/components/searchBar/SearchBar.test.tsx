@@ -23,15 +23,15 @@ describe("SearchBar Component", () => {
         render(<SearchBar results={24} />);
 
         expect(
-            screen.getByPlaceholderText(/search for a smartphone/i),
+            screen.getByPlaceholderText(/busca tu móvil/i),
         ).toBeInTheDocument();
-        expect(screen.getByText(/24 results/i)).toBeInTheDocument();
+        expect(screen.getByText(/24 resultados/i)).toBeInTheDocument();
     });
 
     it("should update input and call router.push after debounce", () => {
         render(<SearchBar results={10} />);
         const input = screen.getByPlaceholderText(
-            /search for a smartphone/i,
+            /busca tu móvil/i,
         ) as HTMLInputElement;
 
         fireEvent.change(input, { target: { value: "iPhone" } });
@@ -41,16 +41,16 @@ describe("SearchBar Component", () => {
             jest.advanceTimersByTime(400);
         });
 
-        expect(mockPush).toHaveBeenCalledWith("?search=iPhone");
+        expect(mockPush).toHaveBeenCalledWith("?search=iPhone", { scroll: false });
     });
 
     it("should clear the input when clear button is clicked", () => {
         render(<SearchBar results={10} />);
-        const input = screen.getByPlaceholderText(/search for a smartphone/i);
+        const input = screen.getByPlaceholderText(/busca tu móvil/i);
 
         fireEvent.change(input, { target: { value: "Samsung" } });
 
-        const clearButton = screen.getByLabelText(/clear search/i);
+        const clearButton = screen.getByLabelText(/borrar búsqueda/i);
         fireEvent.click(clearButton);
 
         expect(input).toHaveValue("");
@@ -60,7 +60,7 @@ describe("SearchBar Component", () => {
     it("should remove search param from URL when input is cleared", () => {
         render(<SearchBar results={10} />);
         const input = screen.getByPlaceholderText(
-            /search for a smartphone/i,
+            /busca tu móvil/i,
         ) as HTMLInputElement;
 
         fireEvent.change(input, { target: { value: "iPhone" } });
@@ -71,6 +71,6 @@ describe("SearchBar Component", () => {
             jest.advanceTimersByTime(400);
         });
 
-        expect(mockPush).toHaveBeenCalledWith("?");
+        expect(mockPush).toHaveBeenCalledWith("?", { scroll: false });
     });
 });

@@ -11,6 +11,7 @@ import "./ProductDetails.css";
 import { useCartContext } from "@/context/CartContext";
 import PhoneCard from "@/components/phoneCard/PhoneCard";
 import { getImageScaleClass } from "@/utils/product.helpers";
+import { whatsappUrl } from "@/config/shop";
 
 interface ProductDetailsProps {
     product: ProductDetail;
@@ -96,7 +97,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     <div className="product-storage-color">
                         <div className="product-details-selector">
                             <legend className="shop-text fs-12">
-                                storage ¿how much space do you need?
+                                almacenamiento. ¿cuánto espacio necesitas?
                             </legend>
                             <div className="storage-options">
                                 {product.storageOptions.map((option) => (
@@ -111,7 +112,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                                 ? "active"
                                                 : ""
                                         }`}
-                                        aria-label={`Storage capacity ${option.capacity}`}
+                                        aria-label={`Almacenamiento ${option.capacity}`}
                                     >
                                         {option.capacity}
                                     </button>
@@ -121,7 +122,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
                         <div className="product-details-selector">
                             <p className="shop-text fs-12">
-                                color. pick your favorite.
+                                color. elige tu favorito.
                             </p>
                             <div className="color-options-container">
                                 <div className="color-options">
@@ -168,24 +169,34 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     >
                         {isLoading ? "Añadiendo..." : "añadir"}
                     </button>
+                    <a
+                        className="ask-whatsapp-link"
+                        href={whatsappUrl(
+                            `Hola, ¿tenéis el ${product.brand} ${product.name}${selectedColor ? ` en ${selectedColor.name}` : ""}${selectedStorage ? ` de ${selectedStorage.capacity}` : ""}?`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ¿Dudas? Pregúntanos por WhatsApp
+                    </a>
                 </div>
             </div>
             <div className="product-details-specs">
-                <h2 className="shop-text fs-20">specifications</h2>
+                <h2 className="shop-text fs-20">especificaciones</h2>
                 <div className="specs-container">
                     <dl className="spec-container">
-                        <dt className="shop-text fs-12">brand</dt>
+                        <dt className="shop-text fs-12">marca</dt>
                         <dd className="shop-text fs-12">{product.brand}</dd>
                     </dl>
 
                     <dl className="spec-container">
-                        <dt className="shop-text fs-12">name</dt>
+                        <dt className="shop-text fs-12">modelo</dt>
                         <dd className="shop-text fs-12">{product.name}</dd>
                     </dl>
 
                     {Object.entries(product.specs).map(([key, value]) => (
                         <dl key={key} className="spec-container">
-                            <dt className="shop-text fs-12">{key}</dt>
+                            <dt className="shop-text fs-12">{SPEC_LABELS[key] ?? key}</dt>
                             <dd className="shop-text fs-12 second-spec">
                                 {value}
                             </dd>
@@ -194,7 +205,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 </div>
             </div>
             <div className="similar-items-section">
-                <h2 className="shop-text fs-20 similar-title">similar items</h2>
+                <h2 className="shop-text fs-20 similar-title">también te puede interesar</h2>
 
                 <div className="similar-scroll-container">
                     {uniqueSimilarProducts.map((similar) => (
@@ -207,3 +218,15 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         </section>
     );
 }
+
+const SPEC_LABELS: Record<string, string> = {
+    screen: "pantalla",
+    resolution: "resolución",
+    processor: "procesador",
+    mainCamera: "cámara principal",
+    selfieCamera: "cámara frontal",
+    battery: "batería",
+    os: "sistema operativo",
+    screenRefreshRate: "tasa de refresco",
+    storage: "almacenamiento",
+};

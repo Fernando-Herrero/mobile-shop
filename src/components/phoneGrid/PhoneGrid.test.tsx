@@ -30,7 +30,7 @@ describe("PhoneGrid Component", () => {
     it("should render the correct number of phone cards", () => {
         render(<PhoneGrid phones={mockPhones} resultsCount={2} />);
 
-        expect(screen.getByText(/2 results/i)).toBeInTheDocument();
+        expect(screen.getByText(/2 resultados/i)).toBeInTheDocument();
         expect(screen.getByText(/Phone 1/i)).toBeInTheDocument();
         expect(screen.getByText(/Phone 2/i)).toBeInTheDocument();
     });

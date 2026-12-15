@@ -407,3 +407,13 @@ grande ya que me da toc*/
         padding: 80px;
     }
 }
+
+.ask-whatsapp-link {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--whatsapp);
+    text-decoration: underline;
+}

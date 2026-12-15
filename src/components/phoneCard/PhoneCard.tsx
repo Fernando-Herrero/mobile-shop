@@ -19,7 +19,9 @@ export default function PhoneCard({ phone, variant = "grid" }: PhoneCardProps) {
         >
             <article className="phone-card-article">
                 <div className={`phone-card-image-container ${scaleClass}`}>
-                    {" "}
+                    {phone.badge && (
+                        <span className="phone-card-badge">{phone.badge}</span>
+                    )}
                     <Image
                         src={phone.imageUrl}
                         alt={phone.name}
@@ -36,7 +38,12 @@ export default function PhoneCard({ phone, variant = "grid" }: PhoneCardProps) {
                         </span>
                         <span className="shop-text fs-12">{phone.name}</span>
                     </div>
-                    <span className="shop-text fs-12">
+                    <span className="phone-card-price shop-text fs-12">
+                        {phone.oldPrice && (
+                            <s className="phone-card-old-price">
+                                {phone.oldPrice} eur
+                            </s>
+                        )}
                         {phone.basePrice} eur
                     </span>
                 </div>

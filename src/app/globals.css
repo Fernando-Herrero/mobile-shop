@@ -1,5 +1,11 @@
 :root {
     --font-family: Helvetica, Arial, sans-serif;
+    /* Colores de la tienda: cambiando estos se adapta a cada cliente */
+    --brand: #f2542d;
+    --brand-light: #ff9b7a;
+    --brand-soft: #fdf1ea;
+    --ink: #1c1917;
+    --whatsapp: #1fa855;
 }
 
 * {
@@ -90,5 +96,74 @@ a {
 @media (min-width: 1024px) {
     .shop-container {
         padding: 48px 100px;
+    }
+}
+
+/* PIE Y WHATSAPP */
+.shop-footer {
+    display: grid;
+    gap: 24px;
+    padding: 40px 16px;
+    background: var(--ink);
+    color: #e7e2dc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.shop-footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shop-footer-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+}
+
+.shop-footer a {
+    color: var(--brand-light);
+    text-decoration: underline;
+}
+
+.shop-footer-map {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 12px;
+}
+
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+}
+
+@media (min-width: 768px) {
+    .shop-footer {
+        grid-template-columns: 1fr 1.4fr;
+        align-items: center;
+        padding: 56px 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .shop-footer {
+        padding: 56px 100px;
     }
 }
