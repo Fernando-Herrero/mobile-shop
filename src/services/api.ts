@@ -19,8 +19,8 @@ export async function getProducts(search?: string): Promise<ProductList[]> {
     }));
 }
 
-export async function getProductById(id: string): Promise<ProductDetail> {
-    const product = catalog.find((phone) => phone.id === id);
-    if (!product) throw new Error("Error fetching product");
-    return product;
+export async function getProductById(
+    id: string,
+): Promise<ProductDetail | undefined> {
+    return catalog.find((phone) => phone.id === id);
 }

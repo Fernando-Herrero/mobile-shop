@@ -28,14 +28,12 @@ describe("API Services", () => {
         it("should return a product with its details", async () => {
             const product = await getProductById("SMG-S24U");
 
-            expect(product.name).toBe("Galaxy S24 Ultra");
-            expect(product.colorOptions.length).toBeGreaterThan(0);
+            expect(product?.name).toBe("Galaxy S24 Ultra");
+            expect(product?.colorOptions.length).toBeGreaterThan(0);
         });
 
-        it("should throw an error if product is not found", async () => {
-            await expect(getProductById("999")).rejects.toThrow(
-                "Error fetching product",
-            );
+        it("should return undefined if product is not found", async () => {
+            expect(await getProductById("999")).toBeUndefined();
         });
     });
 });

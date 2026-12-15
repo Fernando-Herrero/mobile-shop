@@ -10,7 +10,7 @@ export default function BackButton() {
         <button onClick={() => router.back()} className="product-detail-back">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/chevron-left.svg" alt="chevron left icon" />
-            <p className="shop-text fs-12">back</p>
+            <p className="shop-text fs-12">volver</p>
         </button>
     );
 }

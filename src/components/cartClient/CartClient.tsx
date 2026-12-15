@@ -16,7 +16,7 @@ export default function CartClient() {
         <div className="shop-container cart-wrapper">
             <header>
                 <span className="shop-text fs-20 uppercase">
-                    cart({totalItems})
+                    carrito ({totalItems})
                 </span>
             </header>
             {totalItems > 0 ? (
@@ -34,7 +34,7 @@ export default function CartClient() {
                     <div className="info-cart-container">
                         <Link href="/" className="continue-shopping-link">
                             <button className="shop-btn shop-text fs-10 continue-shopping-btn">
-                                continue shopping
+                                seguir comprando
                             </button>
                         </Link>
 
@@ -48,7 +48,7 @@ export default function CartClient() {
                         </div>
 
                         <button className="shop-btn shop-text fs-10 pay-btn">
-                            pay
+                            pagar
                         </button>
                     </div>
                 </div>
@@ -56,7 +56,7 @@ export default function CartClient() {
                 <div className="empty-cart-state">
                     <Link href="/" className="continue-shopping-link is-empty">
                         <button className="shop-btn shop-text fs-10 continue-shopping-btn">
-                            continue shopping
+                            seguir comprando
                         </button>
                     </Link>
                 </div>
