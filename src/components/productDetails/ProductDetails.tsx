@@ -11,6 +11,7 @@ import "./ProductDetails.css";
 import { useCartContext } from "@/context/CartContext";
 import PhoneCard from "@/components/phoneCard/PhoneCard";
 import { getImageScaleClass } from "@/utils/product.helpers";
+import { whatsappUrl } from "@/config/shop";
 
 interface ProductDetailsProps {
     product: ProductDetail;
@@ -168,6 +169,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     >
                         {isLoading ? "Añadiendo..." : "añadir"}
                     </button>
+                    <a
+                        className="ask-whatsapp-link"
+                        href={whatsappUrl(
+                            `Hola, ¿tenéis el ${product.brand} ${product.name}${selectedColor ? ` en ${selectedColor.name}` : ""}${selectedStorage ? ` de ${selectedStorage.capacity}` : ""}?`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ¿Dudas? Pregúntanos por WhatsApp
+                    </a>
                 </div>
             </div>
             <div className="product-details-specs">

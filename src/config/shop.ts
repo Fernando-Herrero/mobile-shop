@@ -4,10 +4,20 @@ export const SHOP = {
     tagline: "Tu tienda de móviles de barrio",
     description:
         "Móviles nuevos y libres, reparaciones en el día y trato de barrio. Pásate por la tienda o pídelo por WhatsApp.",
-    services: [
-        "Móviles libres al mejor precio",
-        "Reparación de pantallas y baterías en el día",
-        "Te pasamos los datos de tu móvil antiguo",
+    highlights: [
+        { title: "2 años de garantía", text: "En todos los móviles nuevos" },
+        { title: "Reparación en el día", text: "Pantallas y baterías en 1 hora" },
+        { title: "Recogida en tienda", text: "Pídelo por WhatsApp y pasa a por él" },
+        { title: "Te pasamos tus datos", text: "Fotos, contactos y WhatsApp, gratis" },
+    ],
+    // Precios orientativos de ejemplo
+    repairs: [
+        { name: "Cambio de pantalla", price: 59, time: "1 hora" },
+        { name: "Cambio de batería", price: 39, time: "30 minutos" },
+        { name: "Conector de carga", price: 35, time: "1 hora" },
+        { name: "Cámara trasera", price: 45, time: "1 hora" },
+        { name: "Tapa trasera", price: 39, time: "1 hora" },
+        { name: "Diagnóstico", price: 0, time: "15 minutos" },
     ],
     address: "Calle Mayor 12, Madrid",
     phone: "600 000 000",

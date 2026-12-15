@@ -1,4 +1,4 @@
-import { getProducts, getProductById } from "./api";
+import { getBrands, getProducts, getProductById } from "./api";
 
 describe("API Services", () => {
     describe("getProducts", () => {
@@ -19,8 +19,26 @@ describe("API Services", () => {
             expect(byName.map((phone) => phone.id)).toEqual(["SMG-S24U"]);
         });
 
+        it("should filter by brand", async () => {
+            const samsung = await getProducts(undefined, "Samsung");
+
+            expect(samsung.length).toBeGreaterThan(0);
+            expect(samsung.every((phone) => phone.brand === "Samsung")).toBe(
+                true,
+            );
+        });
+
         it("should return an empty list when nothing matches", async () => {
             expect(await getProducts("nokia 3310")).toEqual([]);
+        });
+    });
+
+    describe("getBrands", () => {
+        it("should return each brand once, sorted", async () => {
+            const brands = await getBrands();
+
+            expect(brands).toEqual([...new Set(brands)].sort());
+            expect(brands).toContain("Apple");
         });
     });
 

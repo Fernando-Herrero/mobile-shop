@@ -24,7 +24,7 @@ export default function SearchBar({ results }: SearchBarProps) {
                 params.delete("search");
             }
 
-            router.push(`?${params}`);
+            router.push(`?${params}`, { scroll: false });
         }, 400);
 
         return () => clearTimeout(timer);

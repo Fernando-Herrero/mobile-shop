@@ -89,7 +89,8 @@
                 "basePrice": 119,
                 "imageUrl": "/images/MTO-G24-gris.webp"
             }
-        ]
+        ],
+        "badge": "Más vendido"
     },
     {
         "id": "SMG-A25",
@@ -236,7 +237,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -262,7 +263,9 @@
                 "basePrice": 333,
                 "imageUrl": "/images/SMG-A35-light-blue.webp"
             }
-        ]
+        ],
+        "badge": "Oferta",
+        "oldPrice": 499
     },
     {
         "id": "APL-I15PM",
@@ -349,7 +352,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -596,7 +599,7 @@
             },
             {
                 "id": "SNY-XPERIA1V",
-                "brand": "SONY",
+                "brand": "Sony",
                 "name": "Xperia 1 V",
                 "basePrice": 959.42,
                 "imageUrl": "/images/SNY-XPERIA1V-negro.webp"
@@ -622,7 +625,9 @@
                 "basePrice": 1319,
                 "imageUrl": "/images/APL-I15PM-titanio-negro.webp"
             }
-        ]
+        ],
+        "badge": "Oferta",
+        "oldPrice": 699
     },
     {
         "id": "OPP-R11F",
@@ -786,7 +791,8 @@
                 "basePrice": 899,
                 "imageUrl": "/images/XMI-14-negro.webp"
             }
-        ]
+        ],
+        "badge": "Más vendido"
     },
     {
         "id": "XMI-14",
@@ -857,7 +863,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -1026,7 +1032,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -1049,7 +1055,7 @@
     },
     {
         "id": "XMI-13TPro",
-        "brand": "XIAOMI",
+        "brand": "Xiaomi",
         "name": "13T Pro",
         "basePrice": 553.31,
         "imageUrl": "/images/XMI-13TPro-negro.webp",
@@ -1102,7 +1108,7 @@
             },
             {
                 "id": "SNY-XPERIA1V",
-                "brand": "SONY",
+                "brand": "Sony",
                 "name": "Xperia 1 V",
                 "basePrice": 959.42,
                 "imageUrl": "/images/SNY-XPERIA1V-negro.webp"
@@ -1121,7 +1127,8 @@
                 "basePrice": 649,
                 "imageUrl": "/images/MTE-EDGE50PRO-negro.webp"
             }
-        ]
+        ],
+        "badge": "Reacondicionado"
     },
     {
         "id": "SMG-A05S",
@@ -1188,7 +1195,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -1416,7 +1423,7 @@
     },
     {
         "id": "SNY-XPERIA1V",
-        "brand": "SONY",
+        "brand": "Sony",
         "name": "Xperia 1 V",
         "basePrice": 959.42,
         "imageUrl": "/images/SNY-XPERIA1V-negro.webp",
@@ -1455,7 +1462,7 @@
             },
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -1596,7 +1603,7 @@
         "similarProducts": [
             {
                 "id": "XMI-13TPro",
-                "brand": "XIAOMI",
+                "brand": "Xiaomi",
                 "name": "13T Pro",
                 "basePrice": 553.31,
                 "imageUrl": "/images/XMI-13TPro-negro.webp"
@@ -1636,6 +1643,8 @@
                 "basePrice": 1319,
                 "imageUrl": "/images/APL-I15PM-titanio-negro.webp"
             }
-        ]
+        ],
+        "badge": "Oferta",
+        "oldPrice": 179
     }
 ]

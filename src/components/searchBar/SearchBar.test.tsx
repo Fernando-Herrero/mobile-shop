@@ -41,7 +41,7 @@ describe("SearchBar Component", () => {
             jest.advanceTimersByTime(400);
         });
 
-        expect(mockPush).toHaveBeenCalledWith("?search=iPhone");
+        expect(mockPush).toHaveBeenCalledWith("?search=iPhone", { scroll: false });
     });
 
     it("should clear the input when clear button is clicked", () => {
@@ -71,6 +71,6 @@ describe("SearchBar Component", () => {
             jest.advanceTimersByTime(400);
         });
 
-        expect(mockPush).toHaveBeenCalledWith("?");
+        expect(mockPush).toHaveBeenCalledWith("?", { scroll: false });
     });
 });
