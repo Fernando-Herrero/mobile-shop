@@ -4,6 +4,7 @@ import { useCartContext } from "@/context/CartContext";
 import "./CartClient.css";
 import PhoneCardCart from "@/components/phoneCardCart/PhoneCardCart";
 import Link from "next/link";
+import { whatsappUrl } from "@/config/shop";
 
 export default function CartClient() {
     const { totalItems, cart, removeFromCart } = useCartContext();
@@ -12,6 +13,16 @@ export default function CartClient() {
         (acc, item) => acc + item.price * (item.quantity || 1),
         0,
     );
+
+    const orderLines = cart.map(
+        (item) =>
+            `- ${item.name} (${item.storage}, ${item.color}) x${item.quantity || 1}: ${item.price * (item.quantity || 1)} €`,
+    );
+    const orderMessage = [
+        "Hola, quiero hacer este pedido:",
+        ...orderLines,
+        `Total: ${totalPrice} €`,
+    ].join("\n");
     return (
         <div className="shop-container cart-wrapper">
             <header>
@@ -47,9 +58,14 @@ export default function CartClient() {
                             </span>
                         </div>
 
-                        <button className="shop-btn shop-text fs-10 pay-btn">
-                            pagar
-                        </button>
+                        <a
+                            className="shop-btn shop-text fs-10 pay-btn"
+                            href={whatsappUrl(orderMessage)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            pedir por whatsapp
+                        </a>
                     </div>
                 </div>
             ) : (

@@ -54,6 +54,24 @@ describe("CartClient Component", () => {
         expect(screen.getByText("iPhone 15")).toBeInTheDocument();
     });
 
+    it("should link to WhatsApp with the order details", () => {
+        (useCartContext as jest.Mock).mockReturnValue({
+            totalItems: 1,
+            cart: mockCart,
+            removeFromCart: jest.fn(),
+        });
+
+        render(<CartClient />);
+
+        const link = screen.getByRole("link", { name: /pedir por whatsapp/i });
+        const message = new URL(link.getAttribute("href")!).searchParams.get(
+            "text",
+        );
+
+        expect(message).toContain("iPhone 15 (128GB, black) x1: 1000 €");
+        expect(message).toContain("Total: 1000 €");
+    });
+
     it("should show empty state when totalItems is 0", () => {
         (useCartContext as jest.Mock).mockReturnValue({
             totalItems: 0,

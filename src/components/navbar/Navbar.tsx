@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./Navbar.css";
 import dynamic from "next/dynamic";
+import { SHOP } from "@/config/shop";
 
 const CartCounter = dynamic(() => import("../cartCounter/CartCounter"), {
     ssr: false,
@@ -20,14 +21,8 @@ const CartCounter = dynamic(() => import("../cartCounter/CartCounter"), {
 export default function Navbar() {
     return (
         <nav className="navbar">
-            <Link href="/">
-                <Image
-                    src="/icons/home.svg"
-                    alt="Ir a inicio"
-                    width={74}
-                    height={24}
-                    loading="eager"
-                />
+            <Link href="/" aria-label="Ir a inicio" className="navbar-logo">
+                {SHOP.name}
             </Link>
 
             <Link
